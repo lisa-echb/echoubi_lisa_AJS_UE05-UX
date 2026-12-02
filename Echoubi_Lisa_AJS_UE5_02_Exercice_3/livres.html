@@ -16,24 +16,29 @@
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <title>Livres</title>
 </head>
+<style>
+    h1 {
+        text-decoration: underline;
+    }
+</style>
 
 <body>
     <header>
-        <header>
-            <nav class="navbar navbar-expand-sm">
-                <div class="container-fluid">
-                    <ul class="navbar-nav me-auto mb-2 mb-md-0">
-                        <li class="nav-item"><a class="nav-link" href="./dashboard.html">Accueil</a></li>
-                        <li class="nav-item"><a class="nav-link" href="./livres.html">Livres</a></li>
-                    </ul>
-                </div>
-            </nav>
-        </header>
+        <nav class="navbar navbar-expand-sm">
+            <div class="container-fluid">
+                <ul class="navbar-nav me-auto mb-2 mb-md-0">
+                    <li class="nav-item"><a class="nav-link" href="./dashboard.html">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./livres.html">Livres</a></li>
+                </ul>
+            </div>
+        </nav>
     </header>
     <main>
+        <h1>Liste des livres</h1>
+
         <label for="categorie">Catégorie :</label>
         <select id="categorie">
-            <option value="conte" >Conte</option>
+            <option value="conte">Conte</option>
             <option value="aventure">Aventure</option>
             <option value="fantastique">Fantastique</option>
         </select>
