@@ -6,6 +6,7 @@ PRENOM: Lisa
 CLASSE: P2A 
 TITRE DE L'EXERCICE : livres 
 */
+
 function afficherlivres(livres) {
     for (const livre of livres) {
         const carte = document.createElement("div");
@@ -13,7 +14,8 @@ function afficherlivres(livres) {
         carte.innerHTML = `
             <div class="card"><div class="card-body">
             <h5 class="card-title">${livre.titre}</h5>
-            <p class="card-text">${livre.auteur} · ${livre.annee}</p>
+            <p class="card-text">${livre.auteur}</p>
+            <p class="card-text">${livre.genre}</p>
             </div></div>`;
         liste.appendChild(carte);
     }
