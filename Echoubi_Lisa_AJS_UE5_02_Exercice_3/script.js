@@ -8,7 +8,7 @@ TITRE DE L'EXERCICE : livres
 */
 
 function totauxParGenre(livres) {
-    return livres.reduce(function (acc, livre) {
+    return livres.reduce((acc, livre) => {
         const cle = livre.genre;
 
         if (acc[cle] === undefined) {
@@ -38,6 +38,7 @@ new Chart(graph, {
         }]
     }
 });
+
 function afficherlivres(livres) {
     for (const livre of livres) {
         const carte = document.createElement("div");
