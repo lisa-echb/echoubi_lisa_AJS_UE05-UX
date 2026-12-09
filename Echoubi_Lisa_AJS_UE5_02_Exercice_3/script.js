@@ -28,3 +28,16 @@ fetch("livres.json")
     .then(function (livres) {
         afficherlivres(livres);
     });
+
+const graph = document.getElementById("graphique-categorie");
+
+        new Chart(graph, {
+            type: "bar",
+            data: {
+                labels: ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi"],
+                datasets: [{
+                    label: "Visiteurs du site",
+                    data: [12, 19, 7, 15, 10],
+                }],
+            },
+        });
