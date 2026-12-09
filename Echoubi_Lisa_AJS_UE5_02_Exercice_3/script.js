@@ -7,37 +7,70 @@ CLASSE: P2A
 TITRE DE L'EXERCICE : livres 
 */
 
-function totauxParGenre(livres) {
-    return livres.reduce((acc, livre) => {
-        const cle = livre.genre;
+function totauxParGenre(ventes) {
+    return ventes.reduce((acc, vente) => {
+        const cle = vente.categorie;
 
         if (acc[cle] === undefined) {
             acc[cle] = 0;
         }
 
-        acc[cle] += livre.pages;
+        acc[cle] += vente.montant;
 
         return acc;
     }, {});
 }
 
-const totaux = totauxParGenre(livres);
+function totauxParMois(ventes) {
+    return ventes.reduce((acc, vente) => {
+        const cle = vente.mois;
 
-const labels = Object.keys(totaux);
-const data = Object.values(totaux);
+        if (acc[cle] === undefined) {
+            acc[cle] = 0;
+        }
 
-const graph = document.getElementById("graphique-categorie");
+        acc[cle] += vente.montant;
 
-new Chart(graph, {
-    type: "bar",
-    data: {
-        labels: labels,
-        datasets: [{
-            label: "Nombre total de pages par genre",
-            data: data,
-        }]
-    }
-});
+        return acc;
+    }, {});
+}
+
+fetch("librairie_du_lac_ventes_2026.json")
+    .then(function (reponse) {
+        return reponse.json();
+    })
+    .then(function (ventes) {
+
+        const totaux = totauxParGenre(ventes);
+
+        const graph = document.getElementById("graphique-categorie");
+
+        new Chart(graph, {
+            type: "bar",
+            data: {
+                labels: Object.keys(totaux),
+                datasets: [{
+                    label: "Total des ventes par catégorie",
+                    data: Object.values(totaux)
+                }]
+            }
+        });
+
+        const totauxMois = totauxParMois(ventes);
+
+        const graphMois = document.getElementById("graphique-mois");
+
+        new Chart(graphMois, {
+            type: "line",
+            data: {
+                labels: Object.keys(totauxMois),
+                datasets: [{
+                    label: "Total des ventes par mois",
+                    data: Object.values(totauxMois)
+                }]
+            }
+        });
+    });
 
 function afficherlivres(livres) {
     for (const livre of livres) {
@@ -61,3 +94,27 @@ fetch("livres.json")
         afficherlivres(livres);
     });
 
+
+function totauxParCategorie(ventes) {
+  const parCategorie = {};
+for (const vente of ventes) {
+    const cle = vente.categorie;
+if (parCategorie[cle] === undefined) {
+parCategorie[cle] = 0;           
+}
+}
+parVille[cle] = parCategorie[cle] + vente.montant;
+}
+
+
+function totauxParCategorie(ventes) {
+  const resultat = {};
+  for (const vente of ventes) {
+    const cle = vente.categorie;
+    if (resultat[cle] === undefined) {
+      resultat[cle] = 0;
+    }
+    resultat[cle] = resultat[cle] + vente.montant;
+  }
+  return resultat;
+}
