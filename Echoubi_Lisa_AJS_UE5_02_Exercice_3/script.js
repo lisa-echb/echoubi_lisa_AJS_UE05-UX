@@ -7,34 +7,37 @@ CLASSE: P2A
 TITRE DE L'EXERCICE : livres 
 */
 
-function totauxParCategorie(ventes) {
-  return ventes.reduce(function (acc, vente) {
-    const cle = vente.categorie;
-    if (acc[cle] === undefined) {
-      acc[cle] = 0;
-    }
-    acc[cle] = acc[cle] + vente.montant;
-    return acc;
-  }, {});
+function totauxParGenre(livres) {
+    return livres.reduce(function (acc, livre) {
+        const cle = livre.genre;
+
+        if (acc[cle] === undefined) {
+            acc[cle] = 0;
+        }
+
+        acc[cle] += livre.pages;
+
+        return acc;
+    }, {});
 }
 
-const totaux = totauxParCategorie(ventes);
+const totaux = totauxParGenre(livres);
 
 const labels = Object.keys(totaux);
 const data = Object.values(totaux);
 
 const graph = document.getElementById("graphique-categorie");
+
 new Chart(graph, {
     type: "bar",
     data: {
         labels: labels,
         datasets: [{
-            label: "Total des ventes par catégorie",
+            label: "Nombre total de pages par genre",
             data: data,
-        }],
-    },
+        }]
+    }
 });
-
 function afficherlivres(livres) {
     for (const livre of livres) {
         const carte = document.createElement("div");
