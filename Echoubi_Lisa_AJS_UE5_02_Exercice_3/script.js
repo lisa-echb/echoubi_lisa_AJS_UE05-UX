@@ -134,33 +134,56 @@ function afficherSucces(texte) {
     message.classList.remove("erreur");
 }
 
-if (localStorage.getItem("titre") !== null && localStorage.getItem("annee") !== null && localStorage.getItem("categorie") !== null && localStorage.getItem("budget") !== null) {
+function afficherLivres() {
+    let data = localStorage.getItem("livres");
+    let livres;
 
-    const titreALire = localStorage.getItem("titre");
-    const anneeALire = localStorage.getItem("annee");
-    const categorieALire = localStorage.getItem("categorie");
-    const budgetALire = localStorage.getItem("budget");
+    if (data !== null) {
+        livres = JSON.parse(data);
+    } else {
+        livres = [];
+    }
 
-    visualisation.style.whiteSpace = 'pre-line';
-    visualisation.textContent = "VOTRE LIVRE : \r\n Titre : " + titreALire + ", Année : " + anneeALire + ", Catégorie : " + categorieALire + ", Budget : " + budgetALire + "-CHF";
-}
+    visualisation.style.whiteSpace = "pre-line";
 
-const form = document.getElementById("monFormulaire");
-form.addEventListener("submit", function (event) {
-    event.preventDefault();
-
-    const formData = new FormData(form);
-    const titre = formData.get("titre");
-    const annee = formData.get("annee");
-    const categorie = formData.get("categorie");
-    const budget = formData.get("budget");
-
-    if (titre === null || titre === '' || titre.length < 5) {
-        afficherErreur("Le titre n'est pas valide.")
+    if (livres.length === 0) {
+        visualisation.textContent = "Aucun livre enregistré.";
         return;
     }
 
-    if (annee === null || annee === '' || annee < 1900 || annee > 2027) {
+    let resultat = "VOTRE LISTE DE LIVRES :\n\n";
+
+    livres.forEach(function (livre) {
+        resultat += "Titre : " + livre.titre + "\n";
+        resultat += "Année : " + livre.annee + "\n";
+        resultat += "Catégorie : " + livre.categorie + "\n";
+        resultat += "Budget : " + livre.budget + "-CHF\n\n";
+    });
+
+    visualisation.textContent = resultat;
+}
+
+afficherLivres();
+
+const form = document.getElementById("monFormulaire");
+
+form.addEventListener("submit", function (event) {
+
+    event.preventDefault();
+
+    const formData = new FormData(form);
+
+    const titre = formData.get("titre");
+    const annee = Number(formData.get("annee"));
+    const categorie = formData.get("categorie");
+    const budget = Number(formData.get("budget"));
+
+    if (titre === null || titre.trim() === '' || titre.trim().length < 5) {
+        afficherErreur("Le titre n'est pas valide.");
+        return;
+    }
+
+    if (!formData.get("annee") || annee < 1900 || annee > 2027) {
         afficherErreur("L'année n'est pas valide.");
         return;
     }
@@ -170,39 +193,26 @@ form.addEventListener("submit", function (event) {
         return;
     }
 
-    if (budget === null || budget === '' || budget < 5) {
+    if (!formData.get("budget") || budget < 5) {
         afficherErreur("Le budget n'est pas valide.");
         return;
     }
 
-    if (titre.length >= 5 && annee >= 1900 && annee <= 2027 && budget >= 5) {
-        afficherSucces("Tous les champs sont valides ");
+    afficherSucces("Tous les champs sont valides.");
 
-        //Je choisis localStorage car je souhaite garder ce livre même après avoir fermé ma fenêtre pour pouvoir le retrouver
-        localStorage.setItem("titre", titre);
-        localStorage.setItem("annee", annee);
-        localStorage.setItem("categorie", categorie);
-        localStorage.setItem("budget", budget);
+    const livre = { titre: titre, annee: annee, categorie: categorie, budget: budget };
 
-        const titreALire = localStorage.getItem("titre");
-        const anneeALire = localStorage.getItem("annee");
-        const categorieALire = localStorage.getItem("categorie");
-        const budgetALire = localStorage.getItem("budget");
+    let livres = JSON.parse(localStorage.getItem("livres")) || [];
 
-        console.log(titreALire + " " + anneeALire + " " + categorieALire + " " + budgetALire);
+    livres.push(livre);
 
-        const livre = { titre: titreALire, annee: anneeALire, categorie: categorieALire, budget: budgetALire }
+    // On enregistre la liste dans localStorage
+    localStorage.setItem("livres", JSON.stringify(livres));
 
-        localStorage.setItem("livre", JSON.stringify(livre));
+    form.reset();
 
-        const texte = localStorage.getItem("livre");
-        const data = JSON.parse(texte);
-        console.log(data.titre);
+    confirmation.textContent = "Votre livre a été ajouté à votre liste de livres.";
 
-        form.reset();
+    afficherLivres();
 
-        confirmation.textContent = "Votre livre est en attente d'ajout.";
-        visualisation.style.whiteSpace = 'pre-line';
-        visualisation.textContent = "VOTRE LIVRE : \r\n Titre : " + titreALire + ", Année : " + anneeALire + ", Catégorie : " + categorieALire + ", Budget : " + budgetALire + "-CHF";
-    }
 });
