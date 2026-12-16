@@ -190,11 +190,8 @@ form.addEventListener("submit", function (event) {
 
         form.reset();
 
-        confirmation.textContent ="Votre livre est en attente d'ajout.";
+        confirmation.textContent = "Votre livre est en attente d'ajout.";
         visualisation.style.whiteSpace = 'pre-line';
         visualisation.textContent = "VOTRE LIVRE : \r\n Titre : " + titreALire + ", Année : " + anneeALire + ", Catégorie : " + categorieALire + ", Budget : " + budgetALire + "-CHF";
-
     }
 });
-
-
