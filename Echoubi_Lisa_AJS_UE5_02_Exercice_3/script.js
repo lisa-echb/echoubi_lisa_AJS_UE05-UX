@@ -134,6 +134,17 @@ function afficherSucces(texte) {
     message.classList.remove("erreur");
 }
 
+if (localStorage.getItem("titre") !== null && localStorage.getItem("annee") !== null && localStorage.getItem("categorie") !== null && localStorage.getItem("budget") !== null) {
+
+    const titreALire = localStorage.getItem("titre");
+    const anneeALire = localStorage.getItem("annee");
+    const categorieALire = localStorage.getItem("categorie");
+    const budgetALire = localStorage.getItem("budget");
+
+    visualisation.style.whiteSpace = 'pre-line';
+    visualisation.textContent = "VOTRE LIVRE : \r\n Titre : " + titreALire + ", Année : " + anneeALire + ", Catégorie : " + categorieALire + ", Budget : " + budgetALire + "-CHF";
+}
+
 const form = document.getElementById("monFormulaire");
 form.addEventListener("submit", function (event) {
     event.preventDefault();
