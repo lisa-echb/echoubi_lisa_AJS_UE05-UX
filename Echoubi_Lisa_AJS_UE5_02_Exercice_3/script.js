@@ -127,13 +127,13 @@ function afficherLivres() {
         return;
     }
 
-    let resultat = "VOTRE LISTE DE LIVRES :\n\n";
+    let resultat = "VOTRE LISTE DE LIVRES :\r\n";
 
     livres.forEach(function (livre) {
         resultat += "Titre : " + livre.titre + "\n";
         resultat += "Année : " + livre.annee + "\n";
         resultat += "Catégorie : " + livre.categorie + "\n";
-        resultat += "Budget : " + livre.budget + "-CHF";
+        resultat += "Budget : " + livre.budget + "-CHF \r\n";
     });
 
     visualisation.textContent = resultat;
