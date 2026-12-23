@@ -133,7 +133,7 @@ function afficherLivres() {
         resultat += "Titre : " + livre.titre + "\n";
         resultat += "Année : " + livre.annee + "\n";
         resultat += "Catégorie : " + livre.categorie + "\n";
-        resultat += "Budget : " + livre.budget + "-CHF\n\n";
+        resultat += "Budget : " + livre.budget + "-CHF";
     });
 
     visualisation.textContent = resultat;
