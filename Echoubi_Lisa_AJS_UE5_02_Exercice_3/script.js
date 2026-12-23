@@ -106,18 +106,6 @@ function totauxParCategorie(ventes) {
     parVille[cle] = parCategorie[cle] + vente.montant;
 }
 
-function totauxParCategorie(ventes) {
-    const resultat = {};
-    for (const vente of ventes) {
-        const cle = vente.categorie;
-        if (resultat[cle] === undefined) {
-            resultat[cle] = 0;
-        }
-        resultat[cle] = resultat[cle] + vente.montant;
-    }
-    return resultat;
-}
-
 const message = document.getElementById("message");
 const visualisation = document.getElementById("visualisation");
 const confirmation = document.getElementById("confirmation");
