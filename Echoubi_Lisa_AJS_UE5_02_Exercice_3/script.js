@@ -94,18 +94,6 @@ fetch("livres.json")
         afficherlivres(livres);
     });
 
-
-function totauxParCategorie(ventes) {
-    const parCategorie = {};
-    for (const vente of ventes) {
-        const cle = vente.categorie;
-        if (parCategorie[cle] === undefined) {
-            parCategorie[cle] = 0;
-        }
-    }
-    parVille[cle] = parCategorie[cle] + vente.montant;
-}
-
 const message = document.getElementById("message");
 const visualisation = document.getElementById("visualisation");
 const confirmation = document.getElementById("confirmation");
